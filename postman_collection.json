@@ -1,0 +1,51 @@
+{
+  "info": {
+    "name": "Digital Time Capsule API",
+    "_postman_id": "dcae6f97-1b5a-4f7e-9a7f-0ac08af6d001",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:3000" },
+    { "key": "capsuleId", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "1) Create Capsule",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"message\": \"Hello future me\",\n  \"date\": \"2026-02-14\",\n  \"time\": \"23:59\"\n}"
+        },
+        "url": "{{baseUrl}}/api/capsules"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const d=pm.response.json();",
+              "if(d.id) pm.collectionVariables.set('capsuleId',d.id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "2) List Capsules",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/capsules"
+      }
+    },
+    {
+      "name": "3) Open Capsule",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/capsules/{{capsuleId}}/open"
+      }
+    }
+  ]
+}
